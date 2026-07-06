@@ -2,31 +2,42 @@
     "name": "Sloooop",
     "short_name": "Sloooop",
 
-
     "description": "A simple AB looper for Spotify",
     "version": "{{ version }}",
     "manifest_version": 2,
     "author": "help@sloooop.com",
     "homepage_url": "https://sloooop.com",
 
-    "permissions": [
+{{#browserIsFirefox}}
+    "browser_specific_settings": {
+        "gecko": {
+            "id": "{{ geckoId }}",
+            "strict_min_version": "78.0"
+        }
+    },
 
+{{/browserIsFirefox}}
+    "permissions": [
         "storage",
         "tabs",
         "activeTab",
-        "declarativeContent"
+        "identity",
+        "notifications",
+        "https://accounts.spotify.com/*",
+        "https://api.spotify.com/*"{{#browserIsChrome}},
+        "declarativeContent"{{/browserIsChrome}}
     ],
 
     "icons": {
-            "16": "images/16_activate.png",
-            "32":"images/32_activate.png",
-            "48":"images/48_activate.png",
-            "128":"images/128_activate.png"
+        "16": "images/16_activate.png",
+        "32": "images/32_activate.png",
+        "48": "images/48_activate.png",
+        "128": "images/128_activate.png"
     },
     "background": {
-    {{#browserIsChrome}}
+{{#browserIsChrome}}
         "persistent": true,
-    {{/browserIsChrome}}
+{{/browserIsChrome}}
         "scripts": [
             "background.bundle.js"
         ]
@@ -48,9 +59,14 @@
     },
 
     "web_accessible_resources": [
-        "/html/*",
-        "/css/*",
-        "/images/*",
-        "/fonts/*"
+        "css/jquery-ui.css",
+        "css/jquery-ui.structure.css",
+        "css/jquery-ui.theme.css",
+        "css/ui-dark.css",
+        "css/ui-light.css",
+        "css/ui-dark.min.css",
+        "css/ui-light.min.css",
+        "images/*",
+        "fonts/*"
     ]
 }

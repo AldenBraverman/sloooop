@@ -1,5 +1,7 @@
 'use strict';
 
+import browser from './browserApi';
+
 export const AREA_NAME = 'local';
 
 //IDEA: best is to have a framework where we bind a runtime variable to a storage key
@@ -19,20 +21,18 @@ export function saveTrack(trackId, min, max) {
     console.log("DEBUG  SAVE TRACK! " + trackId + " " + min + " " + max);
     let item = {};
     item[trackId] = trackValues;
-    chrome.storage.local.set(item, function () {
+    return browser.storage.local.set(item).then(function () {
         console.log('SAVE TRACK Value for ' + trackId + ' is set to ' + trackValues.min + " " + trackValues.max);
     });
 }
 
 export function getTrack(trackId) {
     return new Promise((resolve, reject) => {
-        chrome.storage.local.get(trackId, function (trackValues) {
-            if (chrome.runtime.lastError === undefined) {
+        browser.storage.local.get(trackId).then(function (trackValues) {
                 console.log("DEBUG  GOT VALUES " + trackId + " trackValues[trackId]=" + trackValues[trackId]);
                 resolve(trackValues[trackId]);
-            } else {
+        }).catch(() => {
                 reject();
-            }
         });
     });
 }

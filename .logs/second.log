@@ -1,0 +1,115 @@
+DEBUG onTabUpdated currentUser=undefined tab.id=24 https://open.spotify.com/?flow_ctx=7e4ee97c-211f-4071-8694-2b70daf85d57%3A1783331012 complete index.js:304:17
+setIcon undefined index.js:70:25
+user logged out index.js:316:25
+setIcon undefined index.js:70:25
+DEBUG pageActionClick 24 index.js:123:13
+Auth flow failed Error: redirect_uri not allowed
+    authenticateWithSpotify spotifyAuthPkce.js:75
+index.js:117:21
+DEBUG pageActionClick 24 index.js:123:13
+Auth flow failed Error: redirect_uri not allowed
+    authenticateWithSpotify spotifyAuthPkce.js:75
+index.js:117:21
+DEBUG onTabUpdated currentUser=undefined tab.id=21 about:preferences#tabsBrowsing complete 3 index.js:304:17
+DEBUG pageActionClick 24 index.js:123:13
+Auth flow failed Error: redirect_uri not allowed
+    authenticateWithSpotify spotifyAuthPkce.js:75
+index.js:117:21
+DEBUG onTabUpdated currentUser=undefined tab.id=24 https://open.spotify.com/?flow_ctx=7e4ee97c-211f-4071-8694-2b70daf85d57%3A1783331012 complete index.js:304:17
+setIcon undefined index.js:70:25
+user logged out index.js:316:25
+setIcon undefined index.js:70:25
+DEBUG pageActionClick 24 index.js:123:13
+Auth flow failed Error: redirect_uri not allowed
+    authenticateWithSpotify spotifyAuthPkce.js:75
+index.js:117:21
+DEBUG pageActionClick 24 index.js:123:13
+Auth flow failed Error: redirect_uri not allowed
+    authenticateWithSpotify spotifyAuthPkce.js:75
+index.js:117:21
+DEBUG pageActionClick 24 index.js:123:13
+Auth flow failed Error: redirect_uri not allowed
+    authenticateWithSpotify spotifyAuthPkce.js:75
+index.js:117:21
+DEBUG pageActionClick 24 index.js:123:13
+Auth flow failed Error: redirect_uri not allowed
+    authenticateWithSpotify spotifyAuthPkce.js:75
+index.js:117:21
+DEBUG pageActionClick 24 index.js:123:13
+Auth flow failed Error: redirect_uri not allowed
+    authenticateWithSpotify spotifyAuthPkce.js:75
+index.js:117:21
+DEBUG pageActionClick 24 index.js:123:13
+Auth flow failed Error: redirect_uri not allowed
+    authenticateWithSpotify spotifyAuthPkce.js:75
+index.js:117:21
+DEBUG pageActionClick 24 index.js:123:13
+Auth flow failed Error: redirect_uri not allowed
+    authenticateWithSpotify spotifyAuthPkce.js:75
+index.js:117:21
+DEBUG pageActionClick 24 index.js:123:13
+Auth flow failed Error: redirect_uri not allowed
+    authenticateWithSpotify spotifyAuthPkce.js:75
+index.js:117:21
+DEBUG pageActionClick 24 index.js:123:13
+Auth flow failed Error: redirect_uri not allowed
+    authenticateWithSpotify spotifyAuthPkce.js:75
+index.js:117:21
+DEBUG pageActionClick 24 index.js:123:13
+Auth flow failed Error: redirect_uri not allowed
+    authenticateWithSpotify spotifyAuthPkce.js:75
+index.js:117:21
+DEBUG pageActionClick 24 index.js:123:13
+Auth flow failed Error: redirect_uri not allowed
+    authenticateWithSpotify spotifyAuthPkce.js:75
+index.js:117:21
+DEBUG pageActionClick 24 index.js:123:13
+Auth flow failed Error: redirect_uri not allowed
+    authenticateWithSpotify spotifyAuthPkce.js:75
+index.js:117:21
+DEBUG pageActionClick 24 index.js:123:13
+Auth flow failed Error: redirect_uri not allowed
+    authenticateWithSpotify spotifyAuthPkce.js:75
+index.js:117:21
+DEBUG pageActionClick 24 index.js:123:13
+Auth flow failed Error: redirect_uri not allowed
+    authenticateWithSpotify spotifyAuthPkce.js:75
+index.js:117:21
+DEBUG pageActionClick 24 index.js:123:13
+Auth flow failed Error: redirect_uri not allowed
+    authenticateWithSpotify spotifyAuthPkce.js:75
+index.js:117:21
+DEBUG pageActionClick 24 index.js:123:13
+Auth flow failed Error: redirect_uri not allowed
+    authenticateWithSpotify spotifyAuthPkce.js:75
+index.js:117:21
+DEBUG pageActionClick 24 index.js:123:13
+Auth flow failed Error: redirect_uri not allowed
+    authenticateWithSpotify spotifyAuthPkce.js:75
+index.js:117:21
+DEBUG pageActionClick 24 index.js:123:13
+Auth flow failed Error: redirect_uri not allowed
+    authenticateWithSpotify spotifyAuthPkce.js:75
+index.js:117:21
+DEBUG onTabUpdated currentUser=undefined tab.id=22 about:addons complete index.js:304:17
+onTabCreated 29 about:blank undefined index.js:299:13
+DEBUG onTabUpdated currentUser=undefined tab.id=29 https://github.com/abdulazizali77/sloooop/ complete index.js:304:17
+onTabCreated 30 about:blank undefined index.js:299:13
+DEBUG onTabUpdated currentUser=undefined tab.id=30 about:blank complete index.js:304:17
+DEBUG onTabUpdated currentUser=undefined tab.id=30 https://developer.spotify.com/dashboard complete index.js:304:17
+DEBUG onTabUpdated currentUser=undefined tab.id=30 https://developer.spotify.com/dashboard/create complete index.js:304:17
+DEBUG pageActionClick 24 index.js:123:13
+Auth flow failed Error: redirect_uri not allowed
+    authenticateWithSpotify spotifyAuthPkce.js:75
+index.js:117:21
+DEBUG pageActionClick 24 index.js:123:13
+Auth flow failed Error: redirect_uri not allowed
+    authenticateWithSpotify spotifyAuthPkce.js:75
+index.js:117:21
+DEBUG pageActionClick 24 index.js:123:13
+Auth flow failed Error: redirect_uri not allowed
+    authenticateWithSpotify spotifyAuthPkce.js:75
+index.js:117:21
+DEBUG onTabUpdated currentUser=undefined tab.id=24 https://open.spotify.com/?flow_ctx=7e4ee97c-211f-4071-8694-2b70daf85d57%3A1783331012 complete index.js:304:17
+setIcon undefined index.js:70:25
+user logged out index.js:316:25

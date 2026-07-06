@@ -1,0 +1,52 @@
+Content-Security-Policy: The page’s settings blocked an inline script (script-src-elem) from being executed because it violates the following directive: “script-src 'self' 'unsafe-eval' blob: https://open.spotifycdn.com https://open-review.spotifycdn.com https://quicksilver.scdn.co https://www.google-analytics.com https://www.googletagmanager.com https://static.ads-twitter.com https://analytics.twitter.com https://s.pinimg.com https://sc-static.net https://www.google.com/recaptcha/ https://cdn.ravenjs.com https://connect.facebook.net https://www.gstatic.com https://sb.scorecardresearch.com https://pixel-static.spotify.com https://cdn.cookielaw.org https://geolocation.onetrust.com https://www.fastly-insights.com https://static.hotjar.com https://script.hotjar.com https://www.googleadservices.com/pagead/conversion_async.js https://www.googleadservices.com/pagead/conversion/ https://analytics.tiktok.com/i18n/pixel/sdk.js https://analytics.tiktok.com/i18n/pixel/identify.js https://analytics.tiktok.com/i18n/pixel/config.js https://www.redditstatic.com/ads/pixel.js https://t.contentsquare.net/uxa/22f14577e19f3.js https://get.microsoft.com/badge/ms-store-badge.bundled.js https://cdn.us.heap-api.com https://heapanalytics.com 'sha256-WfsTi7oVogdF9vq5d14s2birjvCglqWF842fyHhzoNw=' 'sha256-KRzjHxCdT8icNaDOqPBdY0AlKiIh5F8r4bnbe1PQwss=' 'sha256-Z5wh7XXSBR1+mTxLSPFhywCZJt77+uP1GikAgPIsu2s=' 'sha256-o2wzIImHJ4+WWE5DCTR+myWU0UNml0+wwpDXRo++vII='”. Consider using a hash ('sha256-wNHXvQq9JKsyp0n781aO8bDUN3//b8y0OL4drVBp5y4=') or a nonce. bf95de1c-5715-4161-a1b7-dd233d9ef3f7:19:51
+Loading failed for the <script> with source “https://open.spotifycdn.com/cdn/js/retargeting-pixels.02346b5d.js”. open.spotify.com:1:3921
+start content.js contentscript.bundle.js:111491:9
+end content.js contentscript.bundle.js:112283:9
+Content-Security-Policy warnings 4
+Ignoring unsupported entryTypes: longtask. recaptcha__en.js:379:91
+Partitioned cookie or storage access was provided to “https://www.google.com/recaptcha/enterprise/anchor?ar=1&k=6LfCVLAUAAAAALFwwRnnCJ12DalriUGbj8FW_J39&co=aHR0cHM6Ly9vcGVuLnNwb3RpZnkuY29tOjQ0Mw..&hl=en&v=TnA7HacJFoBWt9hnlunBlYfK&size=invisible&anchor-ms=20000&execute-ms=30000&cb=1g3gig1e0en” because it is loaded in the third-party context and dynamic state partitioning is enabled. recaptcha__en.js:710:258
+Content-Security-Policy: The page’s settings blocked an inline script (script-src-elem) from being executed because it violates the following directive: “script-src 'self' 'unsafe-eval' blob: https://open.spotifycdn.com https://open-review.spotifycdn.com https://quicksilver.scdn.co https://www.google-analytics.com https://www.googletagmanager.com https://static.ads-twitter.com https://analytics.twitter.com https://s.pinimg.com https://sc-static.net https://www.google.com/recaptcha/ https://cdn.ravenjs.com https://connect.facebook.net https://www.gstatic.com https://sb.scorecardresearch.com https://pixel-static.spotify.com https://cdn.cookielaw.org https://geolocation.onetrust.com https://www.fastly-insights.com https://static.hotjar.com https://script.hotjar.com https://www.googleadservices.com/pagead/conversion_async.js https://www.googleadservices.com/pagead/conversion/ https://analytics.tiktok.com/i18n/pixel/sdk.js https://analytics.tiktok.com/i18n/pixel/identify.js https://analytics.tiktok.com/i18n/pixel/config.js https://www.redditstatic.com/ads/pixel.js https://t.contentsquare.net/uxa/22f14577e19f3.js https://get.microsoft.com/badge/ms-store-badge.bundled.js https://cdn.us.heap-api.com https://heapanalytics.com 'sha256-WfsTi7oVogdF9vq5d14s2birjvCglqWF842fyHhzoNw=' 'sha256-KRzjHxCdT8icNaDOqPBdY0AlKiIh5F8r4bnbe1PQwss=' 'sha256-Z5wh7XXSBR1+mTxLSPFhywCZJt77+uP1GikAgPIsu2s=' 'sha256-o2wzIImHJ4+WWE5DCTR+myWU0UNml0+wwpDXRo++vII='”. Consider using a hash ('sha256-wNHXvQq9JKsyp0n781aO8bDUN3//b8y0OL4drVBp5y4=') or a nonce. bf95de1c-5715-4161-a1b7-dd233d9ef3f7:19:51
+Warning: The configuration option "epsilon" is deprecated. Use "relTol" and "absTol" instead. chunk-6V4PETGI.js:2:11156
+Fingerprinting Protection is altering screen.availWidth and screen.availHeight. These values may not match your actual screen dimensions. This protection helps prevent websites building a fingerprint that can be used to track users. Learn more: https://support.mozilla.org/kb/firefox-protection-against-fingerprinting web-player.6cc7f3bc.js:13:35681
+created authenticated browser transport web-player.6cc7f3bc.js:5:5961
+The mozAudioCaptured property will soon become unsupported. vendor~web-player.5e0ac228.js:1:48490
+Cross-Origin Request Blocked: The Same Origin Policy disallows reading the remote resource at https://gue1-spclient.spotify.com/gabo-receiver-service/public/v3/events. (Reason: CORS request did not succeed). Status code: (null).
+DEBUG  msg.payload.bearer BQDIbzoSHnJlV9ugMubOdIZ0Svt573UJyU5hILNqA0hT_Yt5gO9lt9W8gIFfNuWdPTuAxAixjVmvX5ild7vYz0nWZoxduyZYc6TmQMu4uRduzvtInJ0vR1pQ3zS5xQuN_ePeKsEtSqWCH5aT628k1uuudWmbgU3IFAEhxoDfdc84qaNvDLOvX5cYlAefhdT-H72BDKpUdnyVRwF-MBgYShi91jQshrSp8gD5684XVS7YKfal6ZDNR3K04w contentscript.bundle.js:112248:13
+TypeError: NetworkError when attempting to fetch resource. contentscript.bundle.js:112062:10
+looperSelection contentscript.bundle.js:111514:11
+DEBUG  USER CHANGED SLIDERS0 1 contentscript.bundle.js:111517:11
+DEBUG  handleRangeChange 0 1 contentscript.bundle.js:111909:11
+The resource at “https://encore.scdn.co/fonts/SpotifyMixUI-Regular-76c92fb1a35c462f73429fa8865163eb.woff2” preloaded with link preload was not used within a few seconds. Make sure all attributes of the preload tag are set correctly. open.spotify.com
+The resource at “https://encore.scdn.co/fonts/SpotifyMixMono-Regular-134eeb986fc0f94a9f0acb9cedaeb584.woff2” preloaded with link preload was not used within a few seconds. Make sure all attributes of the preload tag are set correctly. open.spotify.com
+The resource at “https://encore.scdn.co/fonts/SpotifyMixUITitleVariable-08bab3354d40f74e5177917b5ae80894.woff2” preloaded with link preload was not used within a few seconds. Make sure all attributes of the preload tag are set correctly. open.spotify.com
+The resource at “https://encore.scdn.co/fonts/SpotifyMixUI-Bold-09c45a3a0ce9d2971e62cb26e97760fb.woff2” preloaded with link preload was not used within a few seconds. Make sure all attributes of the preload tag are set correctly. open.spotify.com
+looperSelection contentscript.bundle.js:111514:11
+DEBUG  USER CHANGED SLIDERS0 1 contentscript.bundle.js:111517:11
+DEBUG  handleRangeChange 0 1 contentscript.bundle.js:111909:11
+looperSelection contentscript.bundle.js:111514:11
+Cross-Origin Request Blocked: The Same Origin Policy disallows reading the remote resource at https://gue1-spclient.spotify.com/gabo-receiver-service/public/v3/events. (Reason: CORS request did not succeed). Status code: (null). 3
+DEBUG  USER CHANGED SLIDERS0 1 contentscript.bundle.js:111517:11
+DEBUG  handleRangeChange 0 1 contentscript.bundle.js:111909:11
+DEBUG playButtonMutationCallback contentscript.bundle.js:111657:11
+DEBUG playButtonMutationCallback button mutation callbackattributes [object HTMLButtonElement]  null contentscript.bundle.js:111660:13
+DEBUG playButtonMutationCallback contentscript.bundle.js:111657:11
+DEBUG playButtonMutationCallback button mutation callbackattributes [object HTMLButtonElement]  null contentscript.bundle.js:111660:13
+DEBUG playButtonMutationCallback contentscript.bundle.js:111657:11
+DEBUG playButtonMutationCallback button mutation callbackattributes [object HTMLButtonElement]  null contentscript.bundle.js:111660:13
+DEBUG playButtonMutationCallback contentscript.bundle.js:111657:11
+DEBUG playButtonMutationCallback button mutation callbackattributes [object HTMLButtonElement]  null contentscript.bundle.js:111660:13
+DEBUG playButtonMutationCallback contentscript.bundle.js:111657:11
+DEBUG playButtonMutationCallback button mutation callbackattributes [object HTMLButtonElement]  null contentscript.bundle.js:111660:13
+Source map error: Error: URL constructor:  is not a valid URL.
+Stack in the worker:resolveSourceMapURL@resource://devtools/client/shared/source-map-loader/utils/fetchSourceMap.js:56:22
+getOriginalURLs@resource://devtools/client/shared/source-map-loader/source-map.js:75:24
+workerHandler/</<@resource://devtools/client/shared/worker-utils.js:115:52
+workerHandler/<@resource://devtools/client/shared/worker-utils.js:113:13
+
+Resource URL: wasm:https://open.spotifycdn.com/cdn/build/web-player/web-player.6cc7f3bc.js%20line%202%20%3E%20WebAssembly.Module
+Source Map URL: null
+Source map error: Error: request failed with status 404
+Stack in the worker:networkRequest@resource://devtools/client/shared/source-map-loader/utils/network-request.js:43:9
+
+Resource URL: https://open.spotifycdn.com/cdn/build/web-player/web-player.6cc7f3bc.js
+Source Map URL: web-player.6cc7f3bc.js.map

@@ -1,0 +1,4 @@
+build/
+node_modules/
+src/background/installRules.js
+src/shared/spotifyClientId.js

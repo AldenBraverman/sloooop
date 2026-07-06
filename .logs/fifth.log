@@ -1,0 +1,55 @@
+Add this Redirect URI to your Spotify Developer app:
+
+http://127.0.0.1:9876/callback
+
+Steps:
+1. developer.spotify.com/dashboard → your app → Settings
+2. Redirect URIs → Add → paste the URI above exactly → Save
+3. Reload the extension and click the Sloooop icon again
+
+Note: Spotify requires the 127.0.0.1:PORT format for local apps.
+A brief "connection failed" page after login is normal — the extension reads the URL. index.js:56:13
+DEBUG onTabUpdated currentUser=undefined tab.id=24 https://open.spotify.com/?flow_ctx=7e4ee97c-211f-4071-8694-2b70daf85d57%3A1783331012 complete index.js:322:17
+setIcon undefined index.js:87:25
+user logged out index.js:334:25
+setIcon undefined index.js:87:25
+DEBUG pageActionClick 24 index.js:141:13
+Sloooop using redirect_uri: http://127.0.0.1:9876/callback spotifyAuthPkce.js:223:13
+onTabCreated 36 about:blank undefined index.js:317:13
+DEBUG onTabUpdated currentUser=undefined tab.id=36 https://accounts.spotify.com/en/authorize?response_type=code&client_id=b35b1df8836844f185c3066b89d1d36a&scope=user-read-private%20user-read-email%20user-read-playback-position%20user-read-playback-state%20user-modify-playback-state&redirect_uri=http%3A%2F%2F127.0.0.1%3A9876%2Fcallback&state=3LSTQZC4qhJdILmw&code_challenge_method=S256&code_challenge=UDlquM6iyxnkNZKOV8CxfuNLBtX-60UaidTVHwMn8tw&show_dialog=true complete index.js:322:17
+DEBUG onTabUpdated currentUser=undefined tab.id=36 about:blank complete index.js:322:17
+DEBUG onTabUpdated currentUser=undefined tab.id=36 http://127.0.0.1:9876/callback?code=AQBybHfkLJNoeMkDv7v1kFb6XP6iYaznkeck0wpDCsZwtChZiXYF1H8zfuuzJApm3TgpJliOxmzeyIfWNYb5yPbQx6q5STlLvks-tjnqc5_RYZsY0yK4Zpr5xT6Mv_2QpUbJPzZ8W7Dt2lvyQQOI6TGHNZJNEPLE64lUNDAyUWTv08mh6tOXZbGRlFC3d7a8V3kAxmzF0jXaf5PidITZh7Np7KMkdyewcoICU1NdUGFAdHZ2DMiHq_oDO6WkKPBLSLW-CgLs2hQkcClAkm4Sth48eq1XT-EC4Gaq2a9Dt7jzX_l3EDR2sVfjkMsqIld5yV4e8MFtLXAw9eIzp7kbcxPQ74M3OjbUP5ZFhWtaOe_rzygCyptZE34fentUyk6tsZZCeMlh2bSupwudRi7IakoF-mNiP_WRRymZrtq_8vTpXie-HZ1DgOqkFqW6SJ-cgoWs&state=3LSTQZC4qhJdILmw&ubi=CAIQiKKTwfMzGiQ0MzA0YzNmZS05MTc2LTQ5NDctOWM5Ny0zY2U1YTZhYzc1MzEiJDZhMzFjNjU1LWUwMjQtNDY2Yi05MDJjLTdhNDg2MjM2YTE5YjokNmEzMWM2NTUtZTAyNC00NjZiLTkwMmMtN2E0ODYyMzZhMTliQhB1c2VyX2ludGVyYWN0aW9uSiQzNGFmMzA4YS1mODg3LTQ2OGEtODhiZi04ZWEyMjQ3NjhmOThQAA%3D%3D complete index.js:322:17
+DEBUG bearer timeout expires_ms=3600000 index.js:111:13
+DEBUG USER current user=1256656927 token is 1256656927 index.js:254:29
+finished set bearertrue index.js:262:37
+DEBUG  focused lastTabId=24 lastWindowId=31 8 index.js:264:41
+finished enabling message true index.js:269:49
+setIcon undefined index.js:91:25
+DEBUG pageActionClick 24 index.js:141:13
+finished disabling message true index.js:186:21
+setIcon undefined index.js:87:25
+DEBUG pageActionClick 24 index.js:141:13
+hasToken=true isTokenValid=true index.js:160:21
+tokenTimeLeft=3577925 index.js:161:21
+DEBUG USER current user=1256656927 token is 1256656927 index.js:254:29
+finished set bearertrue index.js:262:37
+DEBUG  focused lastTabId=24 lastWindowId=31 8 index.js:264:41
+finished enabling message true index.js:269:49
+true index.js:164:29
+setIcon undefined index.js:91:25
+DEBUG onTabUpdated currentUser=[object Object] tab.id=24 https://open.spotify.com/?flow_ctx=7e4ee97c-211f-4071-8694-2b70daf85d57%3A1783331012 complete index.js:322:17
+setIcon undefined index.js:91:25
+user logged out index.js:334:25
+setIcon undefined index.js:87:25
+DEBUG pageActionClick 24 index.js:141:13
+Sloooop using redirect_uri: http://127.0.0.1:9876/callback spotifyAuthPkce.js:223:13
+onTabCreated 37 about:blank undefined index.js:317:13
+DEBUG onTabUpdated currentUser=undefined tab.id=37 https://accounts.spotify.com/en/authorize?response_type=code&client_id=b35b1df8836844f185c3066b89d1d36a&scope=user-read-private%20user-read-email%20user-read-playback-position%20user-read-playback-state%20user-modify-playback-state&redirect_uri=http%3A%2F%2F127.0.0.1%3A9876%2Fcallback&state=1nagQL6a01_ohdge&code_challenge_method=S256&code_challenge=tZsMcJpwTVl6sw9DIBiWUxDC5-8qJhi5f-DPeB6PPbg&show_dialog=true complete index.js:322:17
+DEBUG onTabUpdated currentUser=undefined tab.id=37 about:blank complete index.js:322:17
+DEBUG onTabUpdated currentUser=undefined tab.id=37 http://127.0.0.1:9876/callback?code=AQD0ut0mRTvfSN8hC6QVg4p3zufFTF3ShAPAJDnHByI50CMwWq4jrRg9pJ3i9Ns22lpKfnS261B0vomXQvgLpQcwGrTxio16qhGYx8ST66BPnWfqro5YwEv-xWxnRKcWa-TGwt8AeSdhBQ6BU_6IaHuoM4pPTe-8Sq_CnfxfYF7hnGrIzlgSU80J6IpV3a0d3FYA0dyemF-rFLTf0dNmCAbtRb2exL0u1YGyDxwDoLNWlezE2GD2umxrjox7uvqPcuAxFSLm3L-9aYFJMwkgTCZK8bJVtJFALOsxZpPaaNtUlaV2QniUl1lZyQdGL8fEUZkxnlPVZpofscHqvUM_ZqWfioatNXyjccXrm5JbpWkrPR2iZEvrSDNEuhd08pLWIUGNZ6Xf0Gh23lstiz9QK-EJQVEwrQkF1HekMUjMFTDsIrxP3nPp52gPwiWPabul8DRM&state=1nagQL6a01_ohdge&ubi=CAIQ0vzUwfMzGiQ5NzdhOTU5OC1hYTA0LTRiMGUtYTUzYi04NzdjZmI0NTc3ZjQiJDNiZGM2MzY3LTFlNGItNGZmNS1hYTViLWMyNDVlZmFlMTkyZDokM2JkYzYzNjctMWU0Yi00ZmY1LWFhNWItYzI0NWVmYWUxOTJkQhB1c2VyX2ludGVyYWN0aW9uSiQ1NDU3NTBmZS1hNGYzLTQ2MmItYjkwYy0wNzIwZTk5ZGZlZTZQAA%3D%3D complete index.js:322:17
+DEBUG bearer timeout expires_ms=3600000 index.js:111:13
+DEBUG USER current user=1256656927 token is 1256656927 index.js:254:29
+finished set bearertrue index.js:262:37
+DEBUG  focused lastTabId=24 lastWindowId=31 8 index.js:264:41
+finished enabling message true index.js:269:49
+setIcon undefined

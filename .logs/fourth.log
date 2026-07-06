@@ -1,0 +1,82 @@
+Content-Security-Policy: The page’s settings blocked an inline script (script-src-elem) from being executed because it violates the following directive: “script-src 'self' 'unsafe-eval' blob: https://open.spotifycdn.com https://open-review.spotifycdn.com https://quicksilver.scdn.co https://www.google-analytics.com https://www.googletagmanager.com https://static.ads-twitter.com https://analytics.twitter.com https://s.pinimg.com https://sc-static.net https://www.google.com/recaptcha/ https://cdn.ravenjs.com https://connect.facebook.net https://www.gstatic.com https://sb.scorecardresearch.com https://pixel-static.spotify.com https://cdn.cookielaw.org https://geolocation.onetrust.com https://www.fastly-insights.com https://static.hotjar.com https://script.hotjar.com https://www.googleadservices.com/pagead/conversion_async.js https://www.googleadservices.com/pagead/conversion/ https://analytics.tiktok.com/i18n/pixel/sdk.js https://analytics.tiktok.com/i18n/pixel/identify.js https://analytics.tiktok.com/i18n/pixel/config.js https://www.redditstatic.com/ads/pixel.js https://t.contentsquare.net/uxa/22f14577e19f3.js https://get.microsoft.com/badge/ms-store-badge.bundled.js https://cdn.us.heap-api.com https://heapanalytics.com 'sha256-WfsTi7oVogdF9vq5d14s2birjvCglqWF842fyHhzoNw=' 'sha256-KRzjHxCdT8icNaDOqPBdY0AlKiIh5F8r4bnbe1PQwss=' 'sha256-Z5wh7XXSBR1+mTxLSPFhywCZJt77+uP1GikAgPIsu2s=' 'sha256-o2wzIImHJ4+WWE5DCTR+myWU0UNml0+wwpDXRo++vII='”. Consider using a hash ('sha256-wNHXvQq9JKsyp0n781aO8bDUN3//b8y0OL4drVBp5y4=') or a nonce. bf95de1c-5715-4161-a1b7-dd233d9ef3f7:19:51
+ASSERT nowt undefined contentscript.bundle.js:111770:13
+ASSERT nowt undefined contentscript.bundle.js:111780:13
+ASSERT nowt undefined contentscript.bundle.js:111770:13
+ASSERT nowt undefined contentscript.bundle.js:111780:13
+ASSERT nowt undefined contentscript.bundle.js:111770:13
+ASSERT nowt undefined contentscript.bundle.js:111780:13
+ASSERT nowt undefined contentscript.bundle.js:111770:13
+ASSERT nowt undefined contentscript.bundle.js:111780:13
+ASSERT nowt undefined contentscript.bundle.js:111770:13
+ASSERT nowt undefined contentscript.bundle.js:111780:13
+ASSERT nowt undefined contentscript.bundle.js:111770:13
+ASSERT nowt undefined contentscript.bundle.js:111780:13
+ASSERT nowt undefined contentscript.bundle.js:111770:13
+ASSERT nowt undefined contentscript.bundle.js:111780:13
+ASSERT nowt undefined contentscript.bundle.js:111770:13
+ASSERT nowt undefined contentscript.bundle.js:111780:13
+ASSERT nowt undefined contentscript.bundle.js:111770:13
+ASSERT nowt undefined contentscript.bundle.js:111780:13
+ASSERT nowt undefined contentscript.bundle.js:111770:13
+ASSERT nowt undefined contentscript.bundle.js:111780:13
+ASSERT nowt undefined contentscript.bundle.js:111770:13
+ASSERT nowt undefined contentscript.bundle.js:111780:13
+ASSERT nowt undefined contentscript.bundle.js:111770:13
+ASSERT nowt undefined contentscript.bundle.js:111780:13
+ASSERT nowt undefined contentscript.bundle.js:111770:13
+ASSERT nowt undefined contentscript.bundle.js:111780:13
+ASSERT nowt undefined contentscript.bundle.js:111770:13
+ASSERT nowt undefined contentscript.bundle.js:111780:13
+ASSERT nowt undefined contentscript.bundle.js:111770:13
+ASSERT nowt undefined contentscript.bundle.js:111780:13
+ASSERT nowt undefined contentscript.bundle.js:111770:13
+ASSERT nowt undefined contentscript.bundle.js:111780:13
+ASSERT nowt undefined contentscript.bundle.js:111770:13
+ASSERT nowt undefined contentscript.bundle.js:111780:13
+ASSERT nowt undefined contentscript.bundle.js:111770:13
+ASSERT nowt undefined contentscript.bundle.js:111780:13
+ASSERT nowt undefined contentscript.bundle.js:111770:13
+ASSERT nowt undefined contentscript.bundle.js:111780:13
+ASSERT nowt undefined contentscript.bundle.js:111770:13
+ASSERT nowt undefined contentscript.bundle.js:111780:13
+ASSERT nowt undefined contentscript.bundle.js:111770:13
+ASSERT nowt undefined contentscript.bundle.js:111780:13
+ASSERT nowt undefined contentscript.bundle.js:111770:13
+ASSERT nowt undefined contentscript.bundle.js:111780:13
+Source map error: Error: URL constructor:  is not a valid URL.
+Stack in the worker:resolveSourceMapURL@resource://devtools/client/shared/source-map-loader/utils/fetchSourceMap.js:56:22
+getOriginalURLs@resource://devtools/client/shared/source-map-loader/source-map.js:75:24
+workerHandler/</<@resource://devtools/client/shared/worker-utils.js:115:52
+workerHandler/<@resource://devtools/client/shared/worker-utils.js:113:13
+
+Resource URL: wasm:https://open.spotifycdn.com/cdn/build/web-player/web-player.6cc7f3bc.js%20line%202%20%3E%20WebAssembly.Module
+Source Map URL: null
+ASSERT nowt undefined contentscript.bundle.js:111770:13
+ASSERT nowt undefined contentscript.bundle.js:111780:13
+ASSERT nowt undefined contentscript.bundle.js:111770:13
+ASSERT nowt undefined contentscript.bundle.js:111780:13
+ASSERT nowt undefined contentscript.bundle.js:111770:13
+ASSERT nowt undefined contentscript.bundle.js:111780:13
+ASSERT nowt undefined contentscript.bundle.js:111770:13
+ASSERT nowt undefined contentscript.bundle.js:111780:13
+Source map error: Error: request failed with status 404
+Stack in the worker:networkRequest@resource://devtools/client/shared/source-map-loader/utils/network-request.js:43:9
+
+Resource URL: https://open.spotifycdn.com/cdn/build/web-player/web-player.6cc7f3bc.js
+Source Map URL: web-player.6cc7f3bc.js.map
+ASSERT nowt undefined contentscript.bundle.js:111770:13
+ASSERT nowt undefined contentscript.bundle.js:111780:13
+ASSERT nowt undefined contentscript.bundle.js:111770:13
+ASSERT nowt undefined contentscript.bundle.js:111780:13
+ASSERT nowt undefined contentscript.bundle.js:111770:13
+ASSERT nowt undefined contentscript.bundle.js:111780:13
+ASSERT nowt undefined contentscript.bundle.js:111770:13
+ASSERT nowt undefined contentscript.bundle.js:111780:13
+ASSERT nowt undefined contentscript.bundle.js:111770:13
+ASSERT nowt undefined contentscript.bundle.js:111780:13
+ASSERT nowt undefined contentscript.bundle.js:111770:13
+ASSERT nowt undefined contentscript.bundle.js:111780:13
+ASSERT nowt undefined contentscript.bundle.js:111770:13
+ASSERT nowt undefined contentscript.bundle.js:111780:13
+ASSERT nowt undefined contentscript.bundle.js:111770:13
+ASSERT nowt undefined contentscript.bundle.js:111780:13

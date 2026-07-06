@@ -1,0 +1,16 @@
+DEBUG onTabUpdated currentUser=undefined tab.id=24 https://open.spotify.com/?flow_ctx=7e4ee97c-211f-4071-8694-2b70daf85d57%3A1783331012 complete index.js:322:17
+setIcon undefined index.js:87:25
+user logged out index.js:334:25
+setIcon undefined index.js:87:25
+DEBUG pageActionClick 24 index.js:141:13
+Sloooop using redirect_uri: http://127.0.0.1:9876/callback spotifyAuthPkce.js:223:13
+onTabCreated 35 about:blank undefined index.js:317:13
+DEBUG onTabUpdated currentUser=undefined tab.id=35 https://accounts.spotify.com/en/authorize?response_type=code&client_id=b35b1df8836844f185c3066b89d1d36a&scope=user-read-private%20user-read-email%20user-read-playback-position%20user-read-playback-state%20user-modify-playback-state&redirect_uri=http%3A%2F%2F127.0.0.1%3A9876%2Fcallback&state=8XbStrTiUL8qy6we&code_challenge_method=S256&code_challenge=7ks3PqbUx-X-VTOWV0keHaEwe8hmtSv4W9SN-Xr4rTE&show_dialog=true complete index.js:322:17
+DEBUG onTabUpdated currentUser=undefined tab.id=35 about:blank complete index.js:322:17
+DEBUG onTabUpdated currentUser=undefined tab.id=35 http://127.0.0.1:9876/callback?code=AQD0un0UYUgiOKU7M_DWjDjvyJmZ2Naz5gzEZej2jyWWGx8vUyaIlLynToIIHViCQNS4agQGdfzokm8ElnDDABGy5lvVEUHp2Nek0yWo2fDuIIHIhjXr97UFazfnf3EunxpCa7lRcZlXhMtSMe_n0Z0XSvsGdrEUKzzPeg-juSZbUMSdCO6EQBb_eE0xrAFc7dnMLMIgtAyeB6TSRWR1pMW4HKKzpGXSNBhfAOkS89kuJx30C3I5r3wYpz6ARU_5ItQiRQIZzSr3DfqCJWTlcepAUjzWwp0GvtQAp_H8ninHojDjhMoP5fWBu1PHwQYbzPsEgVHnN236I-9SetXi9dI3DMFGtUh1mnXgRHOKi0ofIMZPX4IfHw8Lu4t7DrYEFDSHxlxNWRoJYvow0BEjOgTuPjdhBqGpP35ohn856uEgn98ybYq_mHAtNvsZ79uCgw1C&state=8XbStrTiUL8qy6we&ubi=CAIQqp31wPMzGiRlM2RmZjMzZi00YWUzLTRlYzEtODI4OC01ZTk3YmE3MjA4ZWUiJDFkYmUwZmVlLWE2NzEtNDRkOC04ZGZjLWEwMWRhZjdmOWJlMTokMWRiZTBmZWUtYTY3MS00NGQ4LThkZmMtYTAxZGFmN2Y5YmUxQhB1c2VyX2ludGVyYWN0aW9uSiRkMTc1NjUyOC05ZjA1LTQyNTItOTUzZS00NGE5YmFiMTM5ZDdQAA%3D%3D complete index.js:322:17
+DEBUG bearer timeout expires_ms=3600000 index.js:111:13
+DEBUG USER current user=1256656927 token is 1256656927 index.js:254:29
+finished set bearertrue index.js:262:37
+DEBUG  focused lastTabId=24 lastWindowId=31 9 index.js:264:41
+finished enabling message true index.js:269:49
+setIcon undefined

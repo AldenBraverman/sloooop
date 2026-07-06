@@ -1,0 +1,9 @@
+{
+  "buildType": "dev",
+  "version": "0.0.2",
+  "browserIsChrome": false,
+  "browserIsFirefox": true,
+  "geckoId": "sloooop@sloooop.com",
+  "appType": "firefox-extension",
+  "spotifyClientId": "b35b1df8836844f185c3066b89d1d36a"
+}

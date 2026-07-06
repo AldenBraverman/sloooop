@@ -2,5 +2,6 @@
   "buildType": "dev",
   "version": "0.0.2",
   "browserIsChrome": true,
-  "appType": "chrome-extension"
+  "appType": "chrome-extension",
+  "spotifyClientId": ""
 }

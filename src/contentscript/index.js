@@ -1,11 +1,19 @@
 import './jquery-global';
 import 'jqueryui';
 import querystring from "querystring";
+import browser from '../shared/browserApi';
 import playerSeek from '../shared/spotifyPlayer';
 import {AREA_NAME, getTrack, saveTrack} from '../shared/Storage';
 
 import {injectCssToHead} from "./headUtilities";
 import showDialog from "./showDialog";
+import {
+    getPlaybackBarTop,
+    getProgressBarRect,
+    getProgressTimeElapsedElement,
+    getTrackLinkElement,
+    getTrackObserverTarget
+} from "./spotifyDom";
 
 console.log("start content.js");
 const SPOTIFY_PLAYER_EP = 'https://api.spotify.com/v1/me/player';
@@ -30,25 +38,82 @@ var logoutBtnObserver;
 var playBtnObserver;
 var theLogoutBtn;
 
-var prevClick;
+var positionPollInterval;
+var adjustContainerInterval;
+var suppressStorageSync = false;
+var isDraggingSlider = false;
+var userAdjustedSlider = false;
+var lastSeekAt = 0;
+var lastAdjustSignature = '';
+const SEEK_COOLDOWN_MS = 2000;
 
-function rangeSliderStartHandler(event, ui) {
-    console.log(event.target.id);
+function updateSliderHandleLabels(values) {
+    if (!dialogDiv) {
+        return;
+    }
+    $("#" + dialogDiv.id).find(".ui-slider-handle").each(function (index) {
+        if (values[index] !== undefined) {
+            this.innerText = secondsToTime(values[index]);
+        }
+    });
+}
+
+function rangeSliderStartHandler() {
+    isDraggingSlider = true;
+    userAdjustedSlider = true;
+}
+
+function rangeSliderSlideHandler(event, ui) {
+    updateSliderHandleLabels(ui.values);
 }
 
 function rangeSliderChangeHandler(event, ui) {
-
-    console.log("DEBUG  USER CHANGED SLIDERS" + ui.values[0] + " " + ui.values[1] + " ");
-
-    let rangeEvt = new CustomEvent("sloop_range_change", {
+    isDraggingSlider = false;
+    updateSliderHandleLabels(ui.values);
+    if (suppressStorageSync || !userAdjustedSlider) {
+        userAdjustedSlider = false;
+        return;
+    }
+    userAdjustedSlider = false;
+    rangeMin = ui.values[0];
+    rangeMax = ui.values[1];
+    window.dispatchEvent(new CustomEvent("sloop_range_change", {
         detail: {
             min: ui.values[0],
             max: ui.values[1],
         }
+    }));
+}
+
+function applySliderValues(min, max) {
+    if (!dialogDiv) {
+        return;
+    }
+    rangeMin = min;
+    rangeMax = max;
+    suppressStorageSync = true;
+    $("#" + dialogDiv.id).slider("values", [min, max]);
+    updateSliderHandleLabels([min, max]);
+    suppressStorageSync = false;
+}
+
+function styleSliderHandles() {
+    $("#" + dialogDiv.id).css({width: '100%', height: '100%'});
+    $("#" + dialogDiv.id).find(".ui-slider-handle").each(function () {
+        $(this).css({
+            width: '2.4em',
+            height: '22px',
+            top: '-8px',
+            'font-size': '10px',
+            'line-height': '22px',
+            'text-align': 'center',
+            cursor: 'grab',
+            'pointer-events': 'auto',
+            'z-index': '10001'
+        });
     });
-    window.dispatchEvent(rangeEvt);
-    let timePos = secondsToTime(ui.value);
-    ui.handle.innerText = timePos;
+    $("#" + dialogDiv.id).find(".ui-slider-range").css({height: '6px', 'pointer-events': 'none'});
+    $("#" + dialogDiv.id).find(".ui-widget-content").css({height: '6px', 'pointer-events': 'auto'});
 }
 
 function setupRangeSlider() {
@@ -69,11 +134,11 @@ function setupRangeSlider() {
         step: 1,
         values: [0, 1],
         start: rangeSliderStartHandler,
+        slide: rangeSliderSlideHandler,
         change: rangeSliderChangeHandler
     };
     containerDiv = document.createElement("DIV");
-    //containerDiv.style.cssText = "position: fixed; top:0px; z-index: 100; height: 20px; border: 1px solid red;";
-    containerDiv.style.cssText = "position: fixed; top:0px; z-index: 100; height: 8px";
+    containerDiv.style.cssText = "position: fixed; top:0px; z-index: 10000; height: 28px; pointer-events: auto;";
     containerDiv.id = "sloopContainer";
 
     dialogDiv = document.createElement("DIV");
@@ -85,9 +150,7 @@ function setupRangeSlider() {
     document.body.appendChild(containerDiv);
     try {
         $("#" + dialogDiv.id).slider(options);
-        //FIXME: unsure best way to do this
-        $(".ui-slider-handle").css('width', '2.2em');
-        $(".ui-slider-handle").css('font-size', 'smallest');
+        styleSliderHandles();
 
     } catch (e) {
         console.log(e);
@@ -119,18 +182,41 @@ function teardownOverlay(sendResponse) {
 
 //TODO: add window or document change to reposition resize container
 function adjustContainer() {
+    if (!containerDiv) {
+        return;
+    }
     try {
-        let playbarRect = document.getElementsByClassName("playback-bar")[0].getClientRects()[0];
-        //FIXME: probably need to encapsulate these frail strongly coupled queries in catch blocks and display sensible errors
-        //spotify changed this circa march 2022
-        let progressRect = document.querySelectorAll('div[data-testid="progress-bar-background"]')[0].getClientRects()[0];
+        const progressRect = getProgressBarRect();
+        if (!progressRect) {
+            return;
+        }
+        const playbarTop = getPlaybackBarTop();
+        const signature = progressRect.left + "|" + progressRect.width + "|" + playbarTop;
+        if (signature === lastAdjustSignature) {
+            return;
+        }
+        lastAdjustSignature = signature;
         containerDiv.style.left = progressRect.left + "px";
         containerDiv.style.width = progressRect.width + "px";
-        //FIXME: uses 'px'
-        let h = Number.parseFloat(containerDiv.style.height.substring(0, containerDiv.style.height.length - 2));
-        containerDiv.style.top = (playbarRect.top - h) + "px";
+        const h = Number.parseFloat(containerDiv.style.height) || 28;
+        containerDiv.style.top = ((playbarTop || progressRect.top) - h + 8) + "px";
     } catch (e) {
-        //FIXME: display sad cat
+        console.log('adjustContainer failed', e);
+    }
+}
+
+function startAdjustContainerLoop() {
+    if (adjustContainerInterval) {
+        return;
+    }
+    adjustContainer();
+    adjustContainerInterval = setInterval(adjustContainer, 2000);
+}
+
+function stopAdjustContainerLoop() {
+    if (adjustContainerInterval) {
+        clearInterval(adjustContainerInterval);
+        adjustContainerInterval = undefined;
     }
 }
 
@@ -153,10 +239,10 @@ function timeToSeconds(timeStr) {
 }
 
 function secondsToTime(seconds) {
-    //FIXME: not accounting for hours!
-    let leftover = new String(seconds % 60).padStart(2, 0);
-    let minutes = new String((seconds - leftover) / 60);
-    return minutes + ":" + leftover;
+    const total = Math.floor(Number(seconds) || 0);
+    const mins = Math.floor(total / 60);
+    const secs = total % 60;
+    return mins + ":" + String(secs).padStart(2, '0');
 }
 
 
@@ -173,28 +259,16 @@ const moinit2 = {
 };
 
 function playButtonMutationCallback(mutationList, observer) {
-    console.log("DEBUG playButtonMutationCallback");
-    let initRequestMade = false;
+    if (currentTrackId !== undefined) {
+        observer.disconnect();
+        return;
+    }
     mutationList.forEach((mutation) => {
-        console.log("DEBUG playButtonMutationCallback button mutation callback" + mutation.type + " " + mutation.target + " " + mutation.target.textContent + " " + mutation.target.nodeValue);
-        if (mutation.target.title === "Play") {
-            console.log("DEBUG playButtonMutationCallback is pausing " + mutation.type + " " + mutation.target + " mutation.target.title=" + mutation.target.title);
-            //handle pausing
-        } else if (mutation.target.title === "Pause") {
-            console.log("DEBUG playButtonMutationCallback is playing " + mutation.type + " " + mutation.target + " mutation.target.title=" + mutation.target.title);
-            //handle playing
-            //if currentTrackId is still undefined AND there was no request
-            if (currentTrackId === undefined && initRequestMade === false) {
-                spotifyInitTrack(bearertoken).then((r) => {
-                    console.log("spotifyInitTrack successful " + r.status + " " + r.trackId + " " + r.trackName);
-                    //at this point we can disconnect the observer
-                    playBtnObserver.disconnect();
-                }).catch((e) => {
-                    console.log("spotifyInitTrack " + bearertoken + " was unsuccessful so we have to try again");
-                    initRequestMade = false;
-                });
-            }
-
+        const label = mutation.target.getAttribute && mutation.target.getAttribute('aria-label');
+        if (label && label.indexOf('Pause') !== -1 && bearertoken) {
+            spotifyInitTrack(bearertoken).then(() => {
+                observer.disconnect();
+            }).catch(() => {});
         }
     });
 }
@@ -207,7 +281,10 @@ function trackMutationCallback(mutationList, observer) {
     // mutatation.target.textContent
     //currentTrackId = undefined;
 
-    let nowt1 = document.querySelectorAll('a[data-testid="context-item-link"]')[0];
+    let nowt1 = getTrackLinkElement();
+    if (!nowt1) {
+        return;
+    }
     let trackName = nowt1.innerText;
     console.log("DEBUG TRACK CHANGE trackMutationCallback " + trackName);
     spotifyInitTrack(bearertoken).then((res) => {
@@ -238,7 +315,7 @@ function positionMutationCallback(mutationList, observer) {
 function logoutBtnHandler(e) {
     console.log("DEBUG logoutBtnHandler " + e.target + " " + e.target.innerText);
     //send message to bg
-    chrome.runtime.sendMessage({type: "user_logout"}, function (response) {
+    browser.runtime.sendMessage({type: "user_logout"}).then(function (response) {
         console.log("DEBUG prevClick=" + prevClick);
         prevClick.apply();
     });
@@ -308,26 +385,59 @@ function observeLogout() {
     }
 }
 
-function observePlaybackPosition() {
-    //current time
-    let pbpos = document.getElementsByClassName("playback-bar__progress-time-elapsed")[0];
+function startPositionPolling() {
+    if (positionPollInterval) {
+        return;
+    }
+    positionPollInterval = setInterval(() => {
+        if (!enabled || !bearertoken) {
+            return;
+        }
+        fetch(SPOTIFY_PLAYER_EP, {
+            headers: {
+                'Accept': 'application/json',
+                'Authorization': 'Bearer ' + bearertoken
+            }
+        }).then((result) => {
+            if (result.status === 200) {
+                return result.json();
+            }
+            return null;
+        }).then((resp) => {
+            if (!resp) {
+                return;
+            }
+            if (resp.progress_ms != null) {
+                const position = Math.floor(resp.progress_ms / 1000);
+                window.dispatchEvent(new CustomEvent("sloop_position_change", {
+                    detail: {position: position}
+                }));
+            }
+            if (resp.item && resp.item.id && resp.item.id !== currentTrackId && resp.currently_playing_type === 'track') {
+                spotifyInitTrack(bearertoken).catch((e) => console.log(e));
+            }
+        }).catch(() => {});
+    }, 1000);
+}
 
-    if (pbpos != undefined) {
-        playbackPositionObserver = new MutationObserver(positionMutationCallback);
-        playbackPositionObserver.observe(pbpos, moinit);
-    } else {
-        console.log("ASSERT nowt undefined ");
-        setTimeout(observePlaybackPosition, 1000);
+function stopPositionPolling() {
+    if (positionPollInterval) {
+        clearInterval(positionPollInterval);
+        positionPollInterval = undefined;
     }
 }
 
+function observePlaybackPosition() {
+    startPositionPolling();
+}
+
 function observeTracksParent() {
-    let trackInfoParent = document.querySelectorAll('div[role="contentinfo"]')[0];
+    let trackInfoParent = getTrackObserverTarget();
     if (trackInfoParent != undefined) {
         trackChangeObserver = new MutationObserver(trackMutationCallback);
         trackChangeObserver.observe(trackInfoParent, moinit2);
     } else {
-        console.log("ASSERT nowt undefined ");
+        console.log("track observer target not found, retrying");
         setTimeout(observeTracksParent, 1000);
     }
 }
@@ -337,7 +447,7 @@ function observeTracks() {
 
     //a[data-testid="nowplaying-track-link"]
     //FIXME: unsure what the second one is
-    let nowt1 = document.querySelectorAll('a[data-testid="context-item-link"]')[0];
+    let nowt1 = getTrackLinkElement();
     console.log("POOP observeTracks");
     if (nowt1 != undefined) {
         trackChangeObserver = new MutationObserver(trackMutationCallback);
@@ -358,6 +468,8 @@ function setupObservers() {
 }
 
 function teardownObservers() {
+    stopPositionPolling();
+    stopAdjustContainerLoop();
     if (playbackPositionObserver != undefined) {
         playbackPositionObserver.disconnect();
     }
@@ -366,64 +478,90 @@ function teardownObservers() {
     }
 }
 
+function normalizeSliderRange(duration, min, max) {
+    let normalizedMin = min;
+    let normalizedMax = max;
+    if (duration !== undefined && duration > 1) {
+        if (normalizedMax <= 1 || normalizedMax > duration) {
+            normalizedMax = duration;
+        }
+        if (normalizedMin < 0 || normalizedMin >= normalizedMax) {
+            normalizedMin = 0;
+        }
+    }
+    return {min: normalizedMin, max: normalizedMax};
+}
+
 function handleDurationChange(event) {
-    console.log("DEBUG  SLIDER INIT START handleDurationChange " + event.detail.duration + "" + event.detail.min + " " + event.detail.max);
-    //FIXME: bit of a kludge here, the sequence of events arent really streamlined
-    //so we have to invalidate the currentTrack
-    //    currentTrackId = undefined;
+    const duration = event.detail.duration;
+    let min = event.detail.min !== undefined ? event.detail.min : 0;
+    let max = event.detail.max !== undefined ? event.detail.max : (duration !== undefined ? duration : rangeMax);
+    const normalized = normalizeSliderRange(duration, min, max);
+    min = normalized.min;
+    max = normalized.max;
 
-    let options = {
-        range: true,
-        step: 1,
-        start: rangeSliderStartHandler,
-        change: rangeSliderChangeHandler
-    };
-    //if has duration set duration
-    if (event.detail.duration != undefined) {
-        options.min = 0;
-        options.max = event.detail.duration;
+    if (!dialogDiv) {
+        return;
     }
 
-    if (event.detail.min != undefined) {
-        options.values = new Array();
-        options.values[0] = event.detail.min;
+    let currentSliderMax = 1;
+    try {
+        currentSliderMax = $("#" + dialogDiv.id).slider("option", "max");
+    } catch (e) {
+        currentSliderMax = 1;
     }
 
-    if (event.detail.max != undefined) {
-        options.values[1] = event.detail.max;
-    }
-    //getting Uncaught TypeError: Cannot read property 'id' of undefined here but init works fine
-    $("#" + dialogDiv.id).slider(options);
+    const needsFullInit = duration !== undefined && currentSliderMax !== duration;
 
-    console.log("DEBUG  SLIDER INIT END");
+    if (needsFullInit) {
+        currentTrackIdDuration = duration;
+        suppressStorageSync = true;
+        $("#" + dialogDiv.id).slider({
+            range: true,
+            min: 0,
+            max: duration,
+            step: 1,
+            values: [min, max],
+            start: rangeSliderStartHandler,
+            slide: rangeSliderSlideHandler,
+            change: rangeSliderChangeHandler
+        });
+        styleSliderHandles();
+        rangeMin = min;
+        rangeMax = max;
+        updateSliderHandleLabels([min, max]);
+        suppressStorageSync = false;
+        console.log("DEBUG SLIDER INIT duration=" + duration + " range=" + min + "-" + max);
+    } else if (min !== rangeMin || max !== rangeMax) {
+        applySliderValues(min, max);
+    }
     adjustContainer();
+    startAdjustContainerLoop();
 }
 
 function handlePositionChange(event) {
-    console.log("handlePositionChange " + event.detail.position);
-    //check position and compare against
-    //get slider positions
-    //$("#" + dialogDiv.id).slider(options);
     currentPlayingPosition = event.detail.position;
-    checkPlayingPosition();
+    if (!isDraggingSlider) {
+        checkPlayingPosition();
+    }
 }
 
 function handleRangeChange(event) {
-    console.log("DEBUG  handleRangeChange " + event.detail.min + " " + event.detail.max);
     rangeMin = event.detail.min;
     rangeMax = event.detail.max;
 
-    //FIXME:bit of a kludge here
-    if (currentTrackId != undefined) {
-        saveTrack(currentTrackId, rangeMin, rangeMax);
-
+    if (currentTrackId !== undefined && !suppressStorageSync) {
+        suppressStorageSync = true;
+        saveTrack(currentTrackId, rangeMin, rangeMax).finally(() => {
+            suppressStorageSync = false;
+        });
     }
 }
 
 function checkPlayingPosition() {
 
 
-    let nowt1 = document.querySelectorAll('a[data-testid="context-item-link"]')[0];
+    let nowt1 = getTrackLinkElement();
     let tempTrackName;
     if (nowt1 != undefined) {
         tempTrackName = nowt1.innerText;
@@ -439,12 +577,12 @@ function checkPlayingPosition() {
                 offset = 1;
             }
             if (currentPlayingPosition < rangeMin || currentPlayingPosition >= (rangeMax - offset)) {
-                console.log("DEBUG currentPlayingPosition is outside! tempTrackName=" + tempTrackName + " currentTrackName=" + currentTrackName + " currentTrackId=" + currentTrackId + " currentTrackIdDuration=" + currentTrackIdDuration + " pos=" + currentPlayingPosition + " " + rangeMin + " " + rangeMax + " " + (rangeMax - offset));
-                //TODO: a flag to disable jumping to min if less than minimum
+                const now = Date.now();
+                if (now - lastSeekAt < SEEK_COOLDOWN_MS) {
+                    return;
+                }
+                lastSeekAt = now;
                 seek(Number.parseInt(rangeMin) * 1000);
-            } else {
-                //console.log("currentPlayingPosition within range!" + currentPlayingPosition + " " + rangeMin+" "+rangeMin);
-                //console.log("DEBUG currentPlayingPosition is outside!" + currentTrackId + " currentTrackIdDuration=" + currentTrackIdDuration);
             }
         } else {
             if (currentPlayingPosition < rangeMin || currentPlayingPosition > rangeMax) {
@@ -459,7 +597,7 @@ function checkPlayingPosition() {
 
 function handleEpisode(resp, resolve, reject) {
     //FIXME: probably make into a global constant
-    let nowTrack = document.querySelectorAll('a[data-testid="context-item-link"]')[0];
+    let nowTrack = getTrackLinkElement();
     if (nowTrack !== undefined) {
         //FIXME: the correct and only way to do this
         //is ot fetch the url and extract the id from the current url
@@ -467,7 +605,7 @@ function handleEpisode(resp, resolve, reject) {
         let trackname = trackid;
         let trackprogress = resp.progress_ms;
         //fetch the duration from the player
-        let pbpos = document.getElementsByClassName("playback-bar__progress-time-elapsed")[0];
+        let pbpos = getProgressTimeElapsedElement();
 
         if (pbpos !== undefined) {
             let trackduration_s = timeToSeconds(pbpos.innerText);
@@ -534,8 +672,6 @@ function handleTrack(resp, resolve) {
         };
 
         if (result !== undefined) {
-            console.log(result.min + " " + result.max);
-            //emit event
             if (result.min !== undefined) {
                 detail.min = result.min;
             }
@@ -543,6 +679,9 @@ function handleTrack(resp, resolve) {
                 detail.max = result.max;
             }
         }
+        const normalized = normalizeSliderRange(trackduration_s, detail.min, detail.max);
+        detail.min = normalized.min;
+        detail.max = normalized.max;
 
         let event = new CustomEvent("sloop_slider_init", {detail: detail});
         window.dispatchEvent(event);
@@ -625,6 +764,9 @@ function spotifyInitTrack(token) {
                     break;
             }
 
+        }).catch((e) => {
+            console.log("spotifyInitTrack failed", e);
+            reject(e);
         });
     });
 }
@@ -647,40 +789,8 @@ function seek(ms) {
     }
 }
 
-if (chrome) {
-    if (chrome.tabs) {
-        console.log("chrome.tabs=" + chrome.tabs);
-    }
-    if (chrome.runtime) {
-        console.log("chrome.runtime=" + chrome.runtime);
-        chrome.runtime.onMessage.addListener(onMessageHandler);
-    }
-    if (chrome.pageAction) {
-        console.log("chrome.pageAction=" + chrome.pageAction);
-    }
-    if (chrome.storage) {
-        chrome.storage.onChanged.addListener(handleStorageChanged);
-    }
-}
-
-try {
-    if (browser) {
-        if (browser.tabs) {
-            alert("browser.tabs=" + browser.tabs);
-        }
-        if (browser.runtime) {
-            alert("browser.runtime=" + browser.runtime);
-            browser.runtime.onMessage.addListener(onMessageHandler);
-        }
-        if (browser.pageAction) {
-            alert("browser.pageAction=" + browser.pageAction);
-        }
-
-    }
-
-} catch (e) {
-
-}
+browser.runtime.onMessage.addListener(onMessageHandler);
+browser.storage.onChanged.addListener(handleStorageChanged);
 
 window.addEventListener('resize', adjustContainer);
 window.addEventListener('sloop_position_change', handlePositionChange, false);
@@ -688,29 +798,25 @@ window.addEventListener('sloop_range_change', handleRangeChange, false);
 window.addEventListener('sloop_slider_init', handleDurationChange, false);
 
 function handleStorageChanged(changes, areaName) {
-    //FIXME: should make areaname configurable
-    if (areaName === AREA_NAME) {
-        for (let key in changes) {
-            let storageChange = changes[key];
-            console.log('DEBUG Storage key "%s" in namespace "%s" changed. ' +
-                'Old value was "%s", new value is "%s".',
-                key,
-                areaName,
-                storageChange.oldValue,
-                storageChange.newValue);
-            //TODO: do checks first?
-
-
-            //FIXME: duplicated code
-            let detail = {
-                //duration: currentTrackIdDuration,
-                min: storageChange.newValue.min,
-                max: storageChange.newValue.max
-            };
-
-            let event = new CustomEvent("sloop_slider_init", {detail: detail});
-            window.dispatchEvent(event);
+    if (suppressStorageSync || areaName !== AREA_NAME) {
+        return;
+    }
+    for (let key in changes) {
+        if (key !== currentTrackId) {
+            continue;
         }
+        let storageChange = changes[key];
+        let newValue = storageChange.newValue;
+        if (!newValue || newValue.min === undefined || newValue.max === undefined) {
+            continue;
+        }
+        if (newValue.min === rangeMin && newValue.max === rangeMax) {
+            continue;
+        }
+        if (currentTrackIdDuration > 1 && newValue.max <= 1) {
+            continue;
+        }
+        applySliderValues(newValue.min, newValue.max);
     }
 }
 
@@ -739,11 +845,7 @@ function onMessageHandler(msg, sender, sendResponse) {
         //     result.json().then(resp => {
         //         if (resp.product == 'premium') {
         setupOverlay().then(() => {
-
-            adjustContainer();
-            //FIXME: check if setup first
-            //the track mutation will call spotifyInitTrack inevitably
-            //FIXME: BAD idiom
+            startAdjustContainerLoop();
             if (enabled === false || enabled === undefined) {
                 setupObservers();
             }
@@ -759,6 +861,17 @@ function onMessageHandler(msg, sender, sendResponse) {
             isNotPremium = false;
             sendResponse(true);
         });
+    }
+
+    if (msg.text === 'display_auth_error') {
+        showDialog('Spotify setup required', msg.payload.message,
+            {text: 'Ok', callback: dismissDialog})
+            .then((dialog) => {
+                dialog.winControl.show();
+            }).catch((e) => {
+            console.log(e);
+        });
+        sendResponse(true);
     }
 
     if (msg.text === 'display_premium_warning') {
@@ -817,7 +930,7 @@ function onMessageHandler(msg, sender, sendResponse) {
 
 function refreshBearer() {
     console.log("refreshBearer");
-    chrome.runtime.sendMessage({type: "refresh_bearer"}, function (response) {
+    browser.runtime.sendMessage({type: "refresh_bearer"}).then(function (response) {
         console.log("DEBUG refreshBearer=");
     });
 }
